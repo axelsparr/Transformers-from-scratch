@@ -1,0 +1,1 @@
+- conv nets - i kinda understand them but not at a super deep level
