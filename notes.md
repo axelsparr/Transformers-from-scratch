@@ -23,4 +23,32 @@ Transformers architecture
 - Tokens are embedded
 - Positional encoding is added to the embedding
 - 6 encoder blocks
-    - 
+    - multi head attention
+        - 
+    - add and norm of x and y=MHA(x)
+    - linear layer
+    - add and norm of y and LL(y)
+    - generates the Q and K matrix for the decoder
+- Now we start generating the output
+- start with a <start> token
+- embed the token
+- add positional encoding to the token
+- 6 decoder blocks
+    - masked multi head attention
+        - 
+    - add and norm z, w=MMHA(z)
+    - MHA(Q_encoder,K_encoder,V_decoder)
+    - r = add and norm w, MHA(Q_encoder,K_encoder,V_decoder)
+    - linear layer
+    - add and norm LL(r),r
+- linear layer
+- softmax over all tokens
+- generates a predicted next token
+- feed in <start> <token 1>
+- embed the tokens
+- ...
+- repeat until <stop> token is predicted
+
+
+questions
+- why do we use multi head attention?
